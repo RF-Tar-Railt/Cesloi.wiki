@@ -27,3 +27,17 @@ Cesloi 是一个简易(?)，基于 [`mirai-api-http v2`](https://github.com/proj
  | Alconna  | [v0.3.7] | 已实装 | 高级一点的命令解析操作 |
  |   PluginManager   | [v0.3.2] |   已实装  | 插件系统，可读取多个文件 |
  |   Scheduler   | ? |  未实现  | 定时系统 |
+
+## 参与开发
+
+我们非常欢迎各位有志之士能帮助我们以各种方式完善这个项目.
+
+你可以通过以下几种方式参与进来:
+
+ - 提交你的 [Issue](https://github.com/RF-Tar-Railt/Cesloi/issues) ,包括但不限于 bug 汇报, 新功能提案, 文档改进等.
+
+ - 发起你的 [Pull Requests](https://github.com/RF-Tar-Railt/Cesloi/pulls) ,直接将 想法 / 修复 合并到代码库中.
+
+ - 参与 [QQ 讨论](https://jq.qq.com/?_wv=1027&k=VXp6plBD) 与开发者进行直接交流.
+
+
