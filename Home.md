@@ -2,6 +2,7 @@
 [v0.2.1]: https://github.com/RF-Tar-Railt/Cesloi/releases/tag/v0.2.1
 [v0.2.4]: https://github.com/RF-Tar-Railt/Cesloi/releases/tag/v0.2.4
 [v0.3.2]: https://github.com/RF-Tar-Railt/Cesloi/releases/tag/v0.3.2
+[v0.3.7]: https://github.com/RF-Tar-Railt/Cesloi/releases/tag/v0.3.7
 # 欢迎来到 Cesloi 的文档(暂时)!
 ## 简介
 [![Licence](https://img.shields.io/github/license/RF-Tar-Railt/Cesloi)](https://github.com/RF-Tar-Railt/Cesloi/blob/master/LICENSE)
@@ -22,6 +23,7 @@ Cesloi 是一个简易(?)，基于 [`mirai-api-http v2`](https://github.com/proj
  |:--------:|:--------:|:--------:|:-------:|
  | EventDelegate | [v0.1.1] | 已实装 | 事件系统 |
  |  Application | [v0.2.1] | 已实装 | 你所需要的大部分操作 |
- |   Command   | [v0.2.4] |  已实装  |  简易的命令解析操作  |
+ |   ~~Command~~   | ~~[v0.2.4]~~ |  停止更新  |  简易的命令解析操作  |
+ | Alconna  | [v0.3.7] | 已实装 | 高级一点的命令解析操作 |
  |   PluginManager   | [v0.3.2] |   已实装  | 插件系统，可读取多个文件 |
- |   Scheduler   | ? |  薇实现  | 定时系统 |
+ |   Scheduler   | ? |  未实现  | 定时系统 |
