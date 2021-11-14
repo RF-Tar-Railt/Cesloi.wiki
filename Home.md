@@ -27,7 +27,7 @@ Cesloi 是一个简易(?)，基于 [`mirai-api-http v2`](https://github.com/proj
  |   ~~Command~~   | ~~[v0.2.4]~~ |  停止更新  |  简易的命令解析操作  |
  | Alconna  | [v0.3.7] | 已实装 | 高级一点的命令解析操作 |
  |   PluginManager   | [v0.3.2] |   已实装  | 插件系统，可读取多个文件 |
- |   Scheduler   | [v0.4.2] |  已实装  | 定时系统 |
+ |   Toconada/Toconado   | [v0.4.2] |  已实装  | 定时系统 |
  |   Interrupt  |  ?  |  未实现  |  中断系统  |
  |   Decorator  |  ?  |  未实现  |  自定义处理器  |
 
