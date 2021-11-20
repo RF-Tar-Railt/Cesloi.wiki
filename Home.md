@@ -30,7 +30,7 @@ Cesloi 是一个简易(?)，基于 [`mirai-api-http v2`](https://github.com/proj
  |   PluginManager   | [v0.3.2] |   已实装  | 插件系统，可读取多个文件 |
  |   Toconada/Toconado   | [v0.4.2] |  已实装  | 定时系统 |
  |   Interrupt  |  ?  |  未实现  |  中断系统  |
- |   Decorator  |  [0.5.2]  |  已实装  |  自定义处理器  |
+ |   Decorator  |  [v0.5.2]  |  已实装  |  自定义处理器  |
 
 ## 参与开发
 
