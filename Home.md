@@ -4,6 +4,7 @@
 [v0.3.2]: https://github.com/RF-Tar-Railt/Cesloi/releases/tag/v0.3.2
 [v0.3.7]: https://github.com/RF-Tar-Railt/Cesloi/releases/tag/v0.3.7
 [v0.4.2]: https://github.com/RF-Tar-Railt/Cesloi/releases/tag/v0.4.2
+[v0.5.2]: https://github.com/RF-Tar-Railt/Cesloi/releases/tag/v0.5.2
 # 欢迎来到 Cesloi 的文档(暂时)!
 ## 简介
 [![Licence](https://img.shields.io/github/license/RF-Tar-Railt/Cesloi)](https://github.com/RF-Tar-Railt/Cesloi/blob/master/LICENSE)
@@ -29,7 +30,7 @@ Cesloi 是一个简易(?)，基于 [`mirai-api-http v2`](https://github.com/proj
  |   PluginManager   | [v0.3.2] |   已实装  | 插件系统，可读取多个文件 |
  |   Toconada/Toconado   | [v0.4.2] |  已实装  | 定时系统 |
  |   Interrupt  |  ?  |  未实现  |  中断系统  |
- |   Decorator  |  ?  |  未实现  |  自定义处理器  |
+ |   Decorator  |  [0.5.2]  |  已实装  |  自定义处理器  |
 
 ## 参与开发
 
