@@ -1,10 +1,9 @@
-[v0.1.1]: https://github.com/RF-Tar-Railt/Cesloi/releases/tag/v0.1
 [v0.2.1]: https://github.com/RF-Tar-Railt/Cesloi/releases/tag/v0.2.1
-[v0.2.4]: https://github.com/RF-Tar-Railt/Cesloi/releases/tag/v0.2.4
 [v0.3.2]: https://github.com/RF-Tar-Railt/Cesloi/releases/tag/v0.3.2
 [v0.3.7]: https://github.com/RF-Tar-Railt/Cesloi/releases/tag/v0.3.7
 [v0.4.2]: https://github.com/RF-Tar-Railt/Cesloi/releases/tag/v0.4.2
 [v0.5.2]: https://github.com/RF-Tar-Railt/Cesloi/releases/tag/v0.5.2
+[v0.6.1]: https://github.com/RF-Tar-Railt/Cesloi/releases/tag/v0.6.1
 # 欢迎来到 Cesloi 的文档(暂时)!
 ## 简介
 [![Licence](https://img.shields.io/github/license/RF-Tar-Railt/Cesloi)](https://github.com/RF-Tar-Railt/Cesloi/blob/master/LICENSE)
@@ -23,15 +22,15 @@ Cesloi 是一个简易(?)，基于 [`mirai-api-http v2`](https://github.com/proj
 ## 目前功能
  |  功能  |  实现版本  |  状态  |  内容  |
  |:--------:|:--------:|:--------:|:-------:|
- | ~~EventDelegate~~ | ~~[v0.1.1]~~ | 废弃 | 事件系统 |
+ | ~~EventDelegate~~ | ~~v0.1.1~~ | 废弃 | 事件系统 |
  |  Letoderea  | [v0.5.2]  |  独立于Cesloi  |  更好的事件系统  |
  |  Application | [v0.2.1] | 已实装 | 你所需要的大部分操作 |
- |   ~~Command~~   | ~~[v0.2.4]~~ |  停止更新  |  简易的命令解析操作  |
+ |   ~~Command~~   | ~~v0.2.4~~ |  停止更新  |  简易的命令解析操作  |
  | Alconna  | [v0.3.7] | 已实装 | 高级一点的命令解析操作 |
  |   PluginManager   | [v0.3.2] |   已实装  | 插件系统，可读取多个文件 |
  |   Toconada/Toconado   | [v0.4.2] |  已实装  | 定时系统 |
- |   Interrupt  |  ?  |  未实现  |  中断系统  |
- |   Decorator  |  [v0.5.2]  |  已实装  |  自定义处理器  |
+ |   Breakpoint  |  [v0.6.1]  |  已实装  |  中断处理  |
+ |   Decorator  |  [v0.5.2]  |  已实装  |  自定义参数装饰器  |
 
 ## 参与开发
 
