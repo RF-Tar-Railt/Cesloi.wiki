@@ -134,3 +134,9 @@ Command(headers=[""], main=["name", "args/subcommand/subcommand_list", "separate
 Command(headers=["/"], main=["ping", AnyIP])
 ```
 AnyIP 其实是预制的正则表达式。是的，在`CommandAnalysis` 中, 你可以在任意地方写入自己的正则表达式。
+
+> 所以提这些是干什么呢？
+
+读完这些，你应该对 **命令(Command)** 的结构有一个大致的了解, 这也是为后面你学习的 `Alconna` 做功课
+
+接下来, 便是对于 `Alconna` 的详细介绍了
