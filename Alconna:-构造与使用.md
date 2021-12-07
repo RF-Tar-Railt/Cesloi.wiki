@@ -50,3 +50,52 @@ Alconna(
 - AnyUrl: 任意链接
 
 当然，您可以填入自己的正则表达式
+
+## 使用
+现在，我们假设一命令如下:
+```
+/pip
+Usage:
+  /pip <command> [options]
+
+Commands:
+  install                     Install packages.
+  list                        List installed packages.
+  show                        Show information about installed packages.
+  help                        Show help for commands.
+
+General Options:
+  --help                      Show help.
+  --retries <retries>         Maximum number of retries each connection should attempt (default 5 times).
+  --timeout <sec>             Set the socket timeout (default 15 seconds).
+  --exists-action <action>    Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort.
+  --trusted-host <hostname>   Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS.
+```
+
+根据上述的Alconna结构与前文的命令结构分析，我们可以得到这样的 `Alconna`:
+```python
+pip = Alconna(
+    command="/pip",
+    options=[
+        Subcommand(
+            "install",
+            Option("--upgrade"),
+            args=AnyStr,
+        ),
+        Subcommand(
+            "show",
+            args=AnyStr,
+        ),
+        Subcommand(
+            "help",
+            args=AnyStr,
+        ),
+        Option("list"),
+        Option("--help"),
+        Option("--retries", retries=AnyDigit),
+        Option("--timeout", sec=AnyDigit),
+        Option("--exists-action", action=AnyStr),
+        Option("trusted-host", hostname=AnyUrl)
+    ]
+)
+```
