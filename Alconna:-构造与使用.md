@@ -91,3 +91,11 @@ pip = Alconna(
     ]
 )
 ```
+现在你可以尝试如下输入:
+```
+>>> pip.analyse_message("/pip install cesloi --upgrade --trusted-host http://pypi.douban.com/simple").results
+```
+正常情况下, 会输出：
+```
+{'options': {'install': {'args': 'cesloi', '--upgrade': Ellipsis}, '--trusted-host': {'hostname': 'http://pypi.douban.com/simple'}}}
+```
