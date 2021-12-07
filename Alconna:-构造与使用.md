@@ -43,14 +43,6 @@ Alconna(
 
 解析时，先判断命令头(即 headers + command), 再判断options与main argument, 这里options与main argument在输入指令时是不分先后的
 
-`Alconna` 提供了一些预制的正则表达式, 通常以 "Any" 打头
-- AnyStr: 任意字符
-- AnyDigit: 任意数字
-- AnyIP: 任意ip
-- AnyUrl: 任意链接
-
-当然，您可以填入自己的正则表达式
-
 ## 使用
 现在，我们假设一命令如下:
 ```
