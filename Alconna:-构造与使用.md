@@ -95,7 +95,7 @@ pip = Alconna(
         Option("--retries", retries=AnyDigit),
         Option("--timeout", sec=AnyDigit),
         Option("--exists-action", action=AnyStr),
-        Option("trusted-host", hostname=AnyUrl)
+        Option("--trusted-host", hostname=AnyUrl)
     ]
 )
 ```
