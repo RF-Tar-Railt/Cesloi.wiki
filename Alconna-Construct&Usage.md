@@ -14,7 +14,7 @@ Alconna(
                 "sub_opt_name", 
                 sub_opt_arg=sub_opt_arg
             ), 
-            args=sub_main_arg
+            sub_main_arg=sub_main_arg
         ),
         Option(
             "opt_name", 
@@ -24,6 +24,11 @@ Alconna(
     main_argument=main_argument
 )
 ```
+`Alconna`支持四大类参数：
+- `headers` : 呼叫该命令的命令头，一般是你的机器人的名字或者符号，与 `command` 至少有一个填写. 例如: /, !
+- `command` : 命令名称，你的命令的名字，与 `headers` 至少有一个填写
+- `options` : 命令选项，你的命令可选择的所有 `option`,是一个包含 `Subcommand` 与 `Option` 的列表
+- `main_argument` : 主参数，填入后当且仅当命令中含有该参数时才会成功解析
 
 其中
 - command_head: 命令头
@@ -34,12 +39,6 @@ Alconna(
 - sub_main_arg: 子命令主参数
 - opt_name: 命令选项名称
 - opt_arg: 命令选项参数
-
-`Alconna`支持四大类参数：
-- `headers` : 呼叫该命令的命令头，一般是你的机器人的名字或者符号，与 `command` 至少有一个填写. 例如: /, !
-- `command` : 命令名称，你的命令的名字，与 `headers` 至少有一个填写
-- `options` : 命令选项，你的命令可选择的所有 `option`,是一个包含 `Subcommand` 与 `Option` 的列表
-- `main_argument` : 主参数，填入后当且仅当命令中含有该参数时才会成功解析
 
 解析时，先判断命令头(即 headers + command), 再判断options与main argument, 这里options与main argument在输入指令时是不分先后的
 
