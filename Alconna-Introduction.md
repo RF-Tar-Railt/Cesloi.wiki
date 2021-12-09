@@ -10,12 +10,9 @@
 
 ```python
 >>> from alconna import *
->>> v = Alconna(headers=[""], command="img", options=[
-    Subcommand("download", Option("-p", path=AnyStr)), 
-    Subcommand("upload", Option("-u", url=AnyUrl), Option("-f", file=AnyStr))])
->>> result = v.analysis_message("img upload -u http://www.baidu.com")
->>> result.get("upload").get("-u").get("url")
-'http://www.baidu.com'
+>>> v = Alconna(headers=["!", ".bot"], command=f"获取{AnyStr}的涩图")
+>>> v.analyse_message("!获取円香的涩图").header
+'円香'
 ```
 
 ## 前身
