@@ -40,6 +40,7 @@ subcommand = Subcommand("name", Option("option1"), Option("option2"), key1=value
 
 当只填写了`name`时，`Alconna`会默认该`Subcommand`的参数为 Ellipsis (即"...")
 
-`Options` 为选项类的列表, 但注意不能嵌套Subcommand
+`Options` 为选项类的列表, 但注意不能嵌套`Subcommand`
+
 `args`的格式为key-value, `key`是作为该参数的说明与查找的，在指令中不需要输入; `value`支持一般字符串、正则表达式与元素类型
 
