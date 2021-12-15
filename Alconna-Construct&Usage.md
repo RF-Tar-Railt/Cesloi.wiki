@@ -98,3 +98,13 @@ pip = Alconna(
 ```
 {'upgrade': Ellipsis, 'pak': 'cesloi', 'hostname': 'http://pypi.douban.com/simple'}
 ```
+
+## 特殊的构造形式
+如果你不想写一大串的代码, `Alconna` 也提供了formatter形式的构造方法, 如
+```python
+alc = Alconna.format("lp user {0} perm set {1} {2}",[AnyStr, AnyStr, Default(Bool, "True")])
+```
+或
+```python
+alc = Alconna.format("lp user {target} perm set {perm} {value}", {"target": AnyStr, "perm": AnyStr, "value": Default(Bool, "True")})
+```
