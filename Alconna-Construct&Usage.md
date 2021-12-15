@@ -115,7 +115,11 @@ alc = Alconna(
     command="lp",
     options=[
         Option("user", target=AnyStr),
-        Subcommand("perm", Option("set", perm=AnyStr), value=Default(Bool, "True"))
+        Subcommand(
+            "perm", 
+            Option("set", perm=AnyStr), 
+            value=Default(Bool, "True")
+        )
     ]
 )
 ```
