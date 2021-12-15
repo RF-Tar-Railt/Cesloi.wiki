@@ -108,3 +108,14 @@ alc = Alconna.format("lp user {0} perm set {1} {2}",[AnyStr, AnyStr, Default(Boo
 ```python
 alc = Alconna.format("lp user {target} perm set {perm} {value}", {"target": AnyStr, "perm": AnyStr, "value": Default(Bool, "True")})
 ```
+
+它与如下是等效的:
+```python
+alc = Alconna(
+    command="lp",
+    options=[
+        Option("user", target=AnyStr),
+        Subcommand("perm", Option("set", perm=AnyStr), value=Default(Bool, "True"))
+    ]
+)
+```
