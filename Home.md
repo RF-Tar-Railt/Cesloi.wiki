@@ -42,6 +42,6 @@ Cesloi 是一个简易(?)，基于 [`mirai-api-http v2`](https://github.com/proj
 
  - 发起你的 [Pull Requests](https://github.com/RF-Tar-Railt/Cesloi/pulls) ,直接将 想法 / 修复 合并到代码库中.
 
- - 参与 [QQ 讨论](https://jq.qq.com/?_wv=1027&k=VXp6plBD) 与开发者进行直接交流.
+ - 参与 [QQ 讨论](https://jq.qq.com/?_wv=1027&k=4MIFL940) 与开发者进行直接交流.
 
 
