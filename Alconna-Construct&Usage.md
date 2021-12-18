@@ -21,14 +21,14 @@ Alconna(
              opt_arg=opt_arg
         )
     ]
-    main_argument=main_argument
+    main_args=main_args
 )
 ```
 `Alconna`支持四大类参数：
 - `headers` : 呼叫该命令的命令头，一般是你的机器人的名字或者符号，与 `command` 至少有一个填写. 例如: /, !
 - `command` : 命令名称，你的命令的名字，与 `headers` 至少有一个填写
 - `options` : 命令选项，你的命令可选择的所有 `option`,是一个包含 `Subcommand` 与 `Option` 的列表
-- `main_argument` : 主参数，填入后当且仅当命令中含有该参数时才会成功解析
+- `main_args` : 主参数，填入后当且仅当命令中含有该参数时才会成功解析
 
 其中
 - command_head: 命令头
@@ -40,7 +40,7 @@ Alconna(
 - opt_name: 命令选项名称
 - opt_arg: 命令选项参数
 
-解析时，先判断命令头(即 headers + command), 再判断options与main argument, 这里options与main argument在输入指令时是不分先后的
+解析时，先判断命令头(即 headers + command), 再判断options与main args, 这里options与main args在输入指令时是不分先后的
 
 ## 使用
 现在，我们假设一命令如下:
@@ -102,11 +102,11 @@ pip = Alconna(
 ## 特殊的构造形式
 如果你不想写一大串的代码, `Alconna` 也提供了formatter形式的构造方法, 如
 ```python
-alc = Alconna.format("lp user {0} perm set {1} {2}",[AnyStr, AnyStr, Default(Bool, "True")])
+alc = Alconna.format("lp user {0} perm set {1} {2}",[AnyStr, AnyStr, Args(value=Bool).default(value="True")])
 ```
 或
 ```python
-alc = Alconna.format("lp user {target} perm set {perm} {value}", {"target": AnyStr, "perm": AnyStr, "value": Default(Bool, "True")})
+alc = Alconna.format("lp user {target} perm set {perm} {value}", {"target": AnyStr, "perm": AnyStr, "value": Args(value=Bool).default(value="True")})
 ```
 
 它与如下是等效的:
@@ -118,7 +118,7 @@ alc = Alconna(
         Subcommand(
             "perm", 
             Option("set", perm=AnyStr), 
-            value=Default(Bool, "True")
+            Args(value=Bool).default(value="True")
         )
     ]
 )
