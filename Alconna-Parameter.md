@@ -18,7 +18,7 @@
 opt = Option("test", args=Args(foo=AnyStr, num=AnyDigit).default(foo="bar"))
 ```
 
-'Args' 构造时需要格式为key-value的多个参数
+`Args` 构造时需要格式为key-value的多个参数
 
 `Args.default()` 用来设置`key`对应的`value`的默认值，允许传入`None` (会替换为inspect._empty)
 
