@@ -1,6 +1,6 @@
 ## Alconna 是什么?
 
-[`Alconna`](https://github.com/RF-Tar-Railt/Cesloi-Alconna) 是 `Arclet` 下的命令解析器, 现属于 `Cesloi`
+[`Alconna`](https://github.com/ArcletProject/Alconna) 是 `Arclet` 下的命令解析器, 现属于 `Cesloi`
 
 `Alconna` 可以通过单个对象去解析多种命令
 
