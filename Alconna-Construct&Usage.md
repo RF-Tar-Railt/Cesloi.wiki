@@ -84,9 +84,9 @@ pip = Alconna(
         Option("list"),
         Option("--help"),
         Option("--retries", retries=AnyDigit),
-        Option("--timeout", sec=AnyDigit),
-        Option("--exists-action", action=AnyStr),
-        Option("--trusted-host", hostname=AnyUrl)
+        Option("--timeout", sec=AnyDigit, alias='-t'),
+        Option("--exists-action", action=AnyStr, alias='-ea'),
+        Option("--trusted-host", hostname=AnyUrl, alias='-th')
     ]
 )
 ```
@@ -102,11 +102,11 @@ pip = Alconna(
 ## 特殊的构造形式
 如果你不想写一大串的代码, `Alconna` 也提供了formatter形式的构造方法, 如
 ```python
-alc = Alconna.format("lp user {0} perm set {1} {2}",[AnyStr, AnyStr, Args(value=Bool).default(value="True")])
+alc = Alconna.format("lp user {0} perm set {1} {2}",[AnyStr, AnyStr, Args["value":Bool:"True"]])
 ```
 或
 ```python
-alc = Alconna.format("lp user {target} perm set {perm} {value}", {"target": AnyStr, "perm": AnyStr, "value": Args(value=Bool).default(value="True")})
+alc = Alconna.format("lp user {target} perm set {perm} {value}", {"target": AnyStr, "perm": AnyStr, "value": Args["value":Bool:"True"]})
 ```
 
 它与如下是等效的:
@@ -118,8 +118,57 @@ alc = Alconna(
         Subcommand(
             "perm", 
             Option("set", perm=AnyStr), 
-            Args(value=Bool).default(value="True")
+            Args["value":Bool:"True"]
         )
     ]
 )
+```
+
+## 帮助文档
+`Alconna` 支持通过`XXX.help("XXX")`来写入帮助说明,
+
+以上面的指令为例：
+```python
+pip = Alconna(
+    command="/pip",
+    options=[
+        Subcommand("install", Option("--upgrade").help("升级包"), args=Args["pak":Pattern(str)]).help("安装一个包"),
+        Subcommand("show", args=Args["pak":Pattern(str)]).help("显示一个包的信息"),
+        Subcommand("help", args=Args["command":Pattern(str)]).help("显示一个指令的帮助"),
+        Option("list").help("列出所有安装的包"),
+        Option("--retries", Args["retries":Pattern(int)]).help("设置尝试次数"),
+        Option("--timeout", Args["sec":Pattern(int)], alias='-t').help("设置超时时间"),
+        Option("--exists-action", Args["action":Pattern(str)], alias='-ea').help("添加行为"),
+        Option("--trusted-host", Args["hostname"=Pattern("URL")], alias='-th').help("选择可信赖地址")
+    ]
+).help("pip指令")
+```
+然后
+```python
+print(pip.get_help())
+```
+则有
+```
+/pip 
+可用的子命令有:
+# 安装一个包
+  install <pak>
+## 该子命令内可用的选项有:
+ # 升级包
+  --upgrade 
+# 显示一个包的信息
+  show <pak>
+# 显示一个指令的帮助
+  help <command>
+可用的选项有:
+# 列出所有安装的包
+  list 
+# 设置尝试次数
+  --retries <retries>
+# 设置超时时间
+  --timeout <sec>
+# 添加行为
+  --exists-action <action>
+# 选择可信赖地址
+  --trusted-host <hostname>
 ```
