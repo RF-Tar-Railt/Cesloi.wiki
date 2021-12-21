@@ -16,11 +16,11 @@
 `Pattern` 是一个实验性的类，存放了上述的正则匹配表达式
 
 使用时输入
-```
+```python
 Pattern.string | Pattern.boolean
 ```
 或
-```
+```python
 Pattern(str) | Pattern.compile(int) | Pattern[bool]
 ```
 
@@ -36,6 +36,16 @@ opt = Option("test", args=Args["foo":AnyStr:"bar", "num":AnyDigit])
 ```
 
 `Args` 构造时需要格式为key-value的多个参数, 或传入多个slice对象
+
+推荐使用Args相关的魔术方法，如
+```python
+>>> ar = Args["test":Bool:"True"]["aaa":Pattern(str):"bbb"] << Args["perm":AnyStr:"de"] + ["month", AnyDigit]
+>>> ar["foo"] = ["bar", Pattern[...]]
+>>> ar
+Args('test': '(True|False)' = 'True', 'aaa': '(.+)' = 'bbb', 'perm': '(.+)' = 'de', 'month': '(\d+)', 'foo': 'bar' = '<class 'inspect._empty'>')
+>>> ar["foo"]
+('bar', <class 'inspect._empty'>)
+```
 
 `Args.default()` 用来设置`key`对应的`value`的默认值，可以传入`alconna.types`下的`Empty` (实际为inspect._empty)
 
