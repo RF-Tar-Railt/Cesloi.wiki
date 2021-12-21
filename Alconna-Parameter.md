@@ -5,11 +5,24 @@
 - AnyDigit: 任意数字
 - AnyIP: 任意ip
 - AnyUrl: 任意链接
+- Bool: `"True"`或`"False"`
 
 当然，您可以填入自己的正则表达式
 
 !!!warning
-> 请不要在`option`与`subcommand`的`name`里填入正则表达式
+> 请尽量不要在`option`与`subcommand`的`name`里填入正则表达式
+
+## Pattern
+`Pattern` 是一个实验性的类，存放了上述的正则匹配表达式
+
+使用时输入
+```
+Pattern.string | Pattern.boolean
+```
+或
+```
+Pattern(str) | Pattern.compile(int) | Pattern[bool]
+```
 
 ## Args
 
@@ -17,10 +30,14 @@
 ```python
 opt = Option("test", args=Args(foo=AnyStr, num=AnyDigit).default(foo="bar"))
 ```
+或
+```python
+opt = Option("test", args=Args["foo":AnyStr:"bar", "num":AnyDigit])
+```
 
-`Args` 构造时需要格式为key-value的多个参数
+`Args` 构造时需要格式为key-value的多个参数, 或传入多个slice对象
 
-`Args.default()` 用来设置`key`对应的`value`的默认值，允许传入`None` (会替换为inspect._empty)
+`Args.default()` 用来设置`key`对应的`value`的默认值，可以传入`alconna.types`下的`Empty` (实际为inspect._empty)
 
 ## Option
 
