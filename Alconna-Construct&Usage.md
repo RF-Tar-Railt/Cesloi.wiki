@@ -132,14 +132,14 @@ alc = Alconna(
 pip = Alconna(
     command="/pip",
     options=[
-        Subcommand("install", Option("--upgrade").help("升级包"), args=Args["pak":Pattern(str)]).help("安装一个包"),
-        Subcommand("show", args=Args["pak":Pattern(str)]).help("显示一个包的信息"),
-        Subcommand("help", args=Args["command":Pattern(str)]).help("显示一个指令的帮助"),
+        Subcommand("install", Option("--upgrade").help("升级包"), pak=str).help("安装一个包"),
+        Subcommand("show", pak=str).help("显示一个包的信息"),
+        Subcommand("help", command=str).help("显示一个指令的帮助"),
         Option("list").help("列出所有安装的包"),
-        Option("--retries", Args["retries":Pattern(int)]).help("设置尝试次数"),
-        Option("--timeout", Args["sec":Pattern(int)], alias='-t').help("设置超时时间"),
-        Option("--exists-action", Args["action":Pattern(str)], alias='-ea').help("添加行为"),
-        Option("--trusted-host", Args["hostname"=Pattern("URL")], alias='-th').help("选择可信赖地址")
+        Option("--retries", retries=int).help("设置尝试次数"),
+        Option("-t| --timeout", sec=int).help("设置超时时间"),
+        Option("--exists-action", action=str).help("添加行为"),
+        Option("--trusted-host", hostname=AnyUrl).help("选择可信赖地址")
     ]
 ).help("pip指令")
 ```
