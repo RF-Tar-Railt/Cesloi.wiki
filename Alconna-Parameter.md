@@ -4,7 +4,8 @@
 
 您可以在`alconna.types`里找到它们:
 - AnyStr: 任意字符
-- AnyDigit: 任意数字
+- AnyDigit: 任意整数
+- AnyFloat: 任意浮点数
 - AnyIP: 任意ip
 - AnyUrl: 任意链接
 - Bool: `"True"`或`"False"`
