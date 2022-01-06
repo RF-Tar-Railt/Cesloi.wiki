@@ -100,13 +100,33 @@ pip = Alconna(
 ```
 
 ## 特殊的构造形式
-如果你不想写一大串的代码, `Alconna` 也提供了formatter形式的构造方法, 如
+如果你不想写一大串的代码, `Alconna` 目前提供了3种特殊的构造方式:
+- koishi-like
+- formatter 
+- iterable
+
+### Koishi-like
+`Alconna` 的koishi-like形式的构造方法, 如
 ```python
-alc = Alconna.format("lp user {0} perm set {1} {2}",[AnyStr, AnyStr, Args["value":Bool:"True"]])
+alc = Alconna.from_string("[lp|test_lp] <id:digit> <perm> <value:bool:True>", {"digit": int})
+```
+
+它与如下是等效的:
+```python
+alc = Alconna(
+    headers=["lp", "test_lp"],
+    main_args=Args["id":int, "perm":AnyParam, "value":bool:True]
+)
+```
+
+### Formatter
+`Alconna` 的formatter形式的构造方法, 如
+```python
+alc = Alconna.format("lp user {0} perm set {1} {2}",[AnyStr, AnyStr, Args["value":Bool:True]])
 ```
 或
 ```python
-alc = Alconna.format("lp user {target} perm set {perm} {value}", {"target": AnyStr, "perm": AnyStr, "value": Args["value":Bool:"True"]})
+alc = Alconna.format("lp user {target} perm set {perm} {value}", {"target": AnyStr, "perm": AnyStr, "value": Args["value":Bool:True]})
 ```
 
 它与如下是等效的:
@@ -118,7 +138,7 @@ alc = Alconna(
         Subcommand(
             "perm", 
             Option("set", perm=AnyStr), 
-            Args["value":Bool:"True"]
+            Args["value":Bool:True]
         )
     ]
 )
