@@ -43,6 +43,8 @@ Args('test': '(True|False)' = 'True', 'aaa': '(.+)' = 'bbb', 'perm': '(.+)' = 'd
 
 `Args.default()` 用来设置`key`对应的`value`的默认值，可以传入`alconna.types`下的`Empty` (实际为inspect._empty)
 
+对于`int`,`bool`类的参数, `Alconna`解析成功后会把匹配出来的值(应该是str) 转回对应的类型 (如`'123'`变为`123`)
+
 ## AnyParam 与 AllParam
 
 `AnyParam`与`AllParam`是特殊的两种参数类型, 作用分别为**单参**泛匹配与**全参**泛匹配
@@ -87,6 +89,28 @@ option = Option("name", args=Args(key1=value1, key2=value2))
 当只填写了`name`时，`Alconna`会默认该`Option`的参数为 Ellipsis (即"...")
 
 `args`的格式为key-value, `key`是作为该参数的说明与查找的，在指令中不需要输入; `value`支持一般字符串、正则表达式与元素类型
+
+### Alias
+`Option` 可以传入alias参数，作为该option的选项别名
+
+构造`Option`时, 以下两种方式是可用的:
+```python
+Option("--time", alias="-t", args=Args["sec":int])
+```
+与
+```python
+Option("--time| -t", args=Args["sec":int])
+```
+解析时, `--time 30` 与 `-t 30`都将被成功解析
+
+### Action
+`Option` 可以传入一个`Action`, 这个Action应该是Callable的`function`
+
+`Action` 可以传入的参数的个数应该与`Option`的`Args`给出的参数个数一致
+```python
+Option("--foo", Args["bar":int], action=lambda x: 2*x)  # 合法
+Option("--foo", Args["bar":str, "bar1":bool], action=lambda x: x.strip())  # 非法
+```
 
 ## Subcommand
 
