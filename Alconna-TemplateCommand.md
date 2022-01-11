@@ -12,11 +12,11 @@
 
 `Action`会在`Command`被成功匹配，或`Command`的`Args`被全部匹配完毕后执行，如
 ```python
-Option("test", actions=lambda x: True)
+Option("test", actions=lambda x: True)  # 此时会使结果为{"test": True} 而不是 {"test": Ellipsis}
 ```
 或
-```
-Option("test", Args["num":int], action=lambda x: x + 1)
+```python
+Option("test", Args["num":int], action=lambda x: x + 1) 此时会使结果为{"test": {"num": x+1}} 而不是 {"test": {"num": x}}
 ```
 
 若`Args`有传入, 则`Action` 可以传入的参数的个数应该与`TemplateCommand`的`Args`给出的参数个数一致
