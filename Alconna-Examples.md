@@ -42,3 +42,16 @@
 ```
 
 > PS. 如果你想用空字符串作为分隔符的话,为什么不试试第一种写法呢？
+
+## 非文本元素作为命令头
+`headers`可以传入消息元素, 所以以下是可以的:
+```python
+>>> test = Alconna(
+...     headers=[At(12345)],
+...     command="丢漂流瓶",
+...     main_args=Args["content":AnyParam]
+... )
+>>> msg = MessageChain.create(At(12345), " 丢漂流瓶 ", "I L U")
+>>> wild.analyse_message(msg).a
+{'content': 'I L U'}
+```
