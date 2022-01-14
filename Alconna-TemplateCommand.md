@@ -25,6 +25,11 @@ Option("--foo", Args["bar":int], action=lambda x: 2*x)  # 合法
 Option("--foo", Args["bar":str, "bar1":bool], action=lambda x: x.strip())  # 非法
 ```
 
+另外`Alconna`提供了预制的action, 你可以在`alconna.actions`里找到:
+- store_bool: 存储一个布尔值
+- store_const: 存储一个整数
+- version: 返回一个以元组形式存储的版本信息
+
 # Option
 
 `Option` 是基础的选项类
