@@ -54,6 +54,6 @@
 ...     main_args=Args["content":AnyParam]
 ... )
 >>> msg = MessageChain.create(At(12345), " 丢漂流瓶 ", "I L U")
->>> wild.analyse_message(msg).a
+>>> wild.analyse_message(msg).main_args
 {'content': 'I L U'}
 ```
