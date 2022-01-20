@@ -108,16 +108,24 @@ pip = Alconna(
 ### Koishi-like
 `Alconna` 的koishi-like形式的构造方法, 如
 ```python
-alc = Alconna.from_string("[lp|test_lp] <id:digit> <perm> <value:bool:True>", {"digit": int})
+Alconna.set_custom_types(digit=int)
+alc = Alconna.from_string(
+...     "[tt|test_type] <wild> <text:str> <num:digit> <boolean:bool>",
+...     "--foo|-f [True]"
+... )
 ```
 
 它与如下是等效的:
 ```python
 alc = Alconna(
-    headers=["lp", "test_lp"],
-    main_args=Args["id":int, "perm":AnyParam, "value":bool:True]
+    headers=["tt", "test_type"],
+    options=[Option("--foo", alias='-f', actions=store_bool(True))]
+    main_args=Args["wild":AnyParam, "text":str, "num":int, "boolean":bool]
 )
 ```
+`<xxx>`代表参数, 如`<value:int>`等价于`Args['value':int]`, `<message>`等价于`Args['message':AnyParam]`
+
+针对option的`[xxx]`代表`store_val(xxx)`的`action`
 
 ### Formatter
 `Alconna` 的formatter形式的构造方法, 如
