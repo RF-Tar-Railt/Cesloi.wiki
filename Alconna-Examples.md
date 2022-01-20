@@ -18,7 +18,7 @@
 >>> msg = "Cal -sum 12 23"
 >>> cal.analyse_message(msg).get('sum')
 {'num_a': '12', 'num_b': '23'}
->>> cal = Alconna(command="Cal",options=[Subcommand("-div", Option("--round", decimal=AnyDigit), num_a=AnyDigit, num_b=AnyDigit)])
+>>> cal = Alconna(command="Cal",options=[Subcommand("-div", Option("--round", Args(decimal=AnyDigit)), num_a=AnyDigit, num_b=AnyDigit)])
 >>> msg = "Cal -div 12 23 --round 2"
 >>> cal.analyse_message(msg).get('div')
 {'num_a': '12', 'num_b': '23', 'round': {'decimal': '2'}}
