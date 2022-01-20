@@ -29,16 +29,15 @@
 `Alconna` 不强制 shell-like 的指令，所以以下命令是可以的
 
 ```python
->>> music = Alconna(
-...     headers=["!"], 
-...     command="点歌", 
-...     options=[
-...         Option("歌名", song_name=AnyStr).separate(':'),
-...         Option("歌手", singer_name=AnyStr).separate(':')
-...     ]
-... )
->>> music.analyse_message("!点歌 歌名:Freejia").option_args
-{'song_name': 'Freejia'}
+>>> alc = Alconna(
+...     command=f"{AnyStr}今天", 
+...     main_args=Args["item":AnyParam],
+...     actions=lambda x: x.split("和")
+... ).separate("吃")
+>>> alc.analyse_message("叔叔今天吃什么啊?").header
+'叔叔'
+>>> alc.analyse_message("叔叔今天吃tm和tm呢").item
+['tm', 'tm呢']
 ```
 
 > PS. 如果你想用空字符串作为分隔符的话,为什么不试试第一种写法呢？
