@@ -110,7 +110,7 @@ pip = Alconna(
 ```python
 Alconna.set_custom_types(digit=int)
 alc = Alconna.from_string(
-...     "[tt|test_type] <wild> <text:str> <num:digit> <boolean:bool>",
+...     "[tt|test_type] <wild> <text:str> <num:digit> <boolean:bool:False>",
 ...     "--foo|-f [True]"
 ... )
 ```
@@ -120,7 +120,7 @@ alc = Alconna.from_string(
 alc = Alconna(
     headers=["tt", "test_type"],
     options=[Option("--foo", alias='-f', actions=store_bool(True))]
-    main_args=Args["wild":AnyParam, "text":str, "num":int, "boolean":bool]
+    main_args=Args["wild":AnyParam, "text":str, "num":int, "boolean":bool:False]
 )
 ```
 `<xxx>`代表参数, 如`<value:int>`等价于`Args['value':int]`, `<message>`等价于`Args['message':AnyParam]`
