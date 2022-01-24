@@ -39,6 +39,7 @@ Args('test': '(True|False)' = 'True', 'aaa': '(.+)' = 'bbb', 'perm': '(.+)' = 'd
 - AnyIP: 任意ip
 - AnyUrl: 任意链接
 - Bool: `"True"`或`"False"`
+- Email: 任意邮件地址
 
 当然，您可以填入自己的正则表达式
 
